@@ -1,0 +1,291 @@
+/* ベース設定 */
+:root {
+    --primary-color: #2196F3;
+    --primary-dark: #1976D2;
+    --secondary-color: #607d8b;
+    --danger-color: #e74c3c;
+    --success-color: #2ecc71;
+    --background-color: #f5f7fa;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-light: #777777;
+    --border-color: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.4;
+    padding: 10px 5px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* ヘッダー */
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+}
+
+.subtitle {
+    color: var(--text-light);
+    font-size: 0.8rem;
+}
+
+/* カードレイアウト */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px; /* 余白を微減 */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+h2, h3 {
+    font-size: 1.0rem;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 4px;
+}
+
+.text-center { text-align: center; border-bottom: none; }
+
+/* 入力フォーム共通 */
+.input-group {
+    margin-bottom: 10px;
+    position: relative;
+}
+.no-margin { margin-bottom: 0 !important; }
+
+.input-group label {
+    display: block;
+    margin-bottom: 3px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+input[type="number"],
+input[type="text"] {
+    width: 100%;
+    padding: 8px; /* スクロールを減らすため少し細く */
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: #fafafa;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+}
+
+/* 行レイアウト */
+.budget-input-row,
+.spending-input-row,
+.goal-input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+.flex-1 { flex: 1; }
+.flex-2 { flex: 1.5; }
+
+/* 自由に使えるお金エリア */
+.available-box {
+    background-color: #e3f2fd;
+    border: 1px solid #bbdefb;
+    border-radius: 6px;
+    padding: 10px; /* パディング微減 */
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.available-box.danger-mode {
+    background-color: #ffebee;
+    border-color: #ffcdd2;
+}
+
+.available-label { font-weight: bold; font-size: 0.9rem; color: var(--primary-dark); }
+.available-box.danger-mode .available-label { color: var(--danger-color); }
+.available-value-group { display: flex; align-items: baseline; gap: 4px; }
+.available-amount { font-size: 1.4rem; font-weight: bold; color: var(--primary-dark); }
+.available-box.danger-mode .available-amount { color: var(--danger-color); }
+
+.unit-text { font-size: 0.85rem; font-weight: bold; color: var(--text-light); }
+.warning-text-small {
+    color: var(--danger-color);
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 4px;
+}
+
+/* 節約目標エリア */
+.goal-stats {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    padding: 5px 10px;
+}
+.goal-label { font-size: 0.8rem; font-weight: bold; color: var(--text-light); }
+.goal-amount-group { display: flex; align-items: baseline; gap: 2px; }
+.goal-amount { font-size: 1.2rem; font-weight: bold; color: var(--success-color); }
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.progress-bar-bg {
+    flex: 1;
+    height: 12px;
+    background-color: var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--success-color);
+    width: 0%;
+    transition: width 0.5s ease-out;
+}
+.progress-text {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--text-color);
+    min-width: 40px;
+    text-align: right;
+}
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 8px;
+    border-radius: 6px;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.95rem;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ボタン */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 10px; /* パディング微減 */
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    text-align: center;
+}
+
+.btn:active { transform: scale(0.98); }
+.secondary-btn { background-color: var(--secondary-color); color: white; }
+.danger-btn { background-color: var(--danger-color); color: white; }
+.success-btn { background-color: var(--success-color); color: white; }
+
+.text-btn {
+    background-color: transparent;
+    color: var(--text-light);
+    text-decoration: underline;
+    padding: 8px;
+    font-size: 0.9rem;
+}
+
+/* 表示エリア関連 */
+.hidden { display: none !important; }
+
+.balance-amount-small { font-size: 1.1rem; font-weight: bold; }
+.low-balance { color: var(--danger-color); }
+
+/* 警告エリア */
+.warning-box {
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    border-radius: 6px;
+    padding: 8px;
+    margin: 8px 0;
+    text-align: center;
+}
+.warning-text { color: #856404; font-weight: bold; margin-bottom: 5px; font-size: 0.95rem; }
+.countdown { font-size: 1.4rem; font-weight: bold; color: var(--danger-color); }
+
+.action-buttons { display: flex; gap: 10px; margin-top: 10px; }
+.action-buttons .btn { flex: 1; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* セーブエリア (守れた金額) */
+.saved-section {
+    background-color: #e8f5e9;
+    border: 1px solid var(--success-color);
+    text-align: center;
+}
+.saved-section h3 { color: var(--success-color); border: none; margin-bottom: 5px; }
+#saved-amount { font-size: 1.3rem; font-weight: bold; color: var(--success-color); }
+
+/* 履歴リスト */
+.history-summary {
+    font-size: 1.0rem;
+    font-weight: bold;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 5px 0;
+    user-select: none;
+}
+.history-summary:hover { color: var(--primary-color); }
+.history-list {
+    list-style: none;
+    max-height: 150px; /* スクロール領域をさらに削る */
+    overflow-y: auto;
+    margin-top: 10px;
+}
+.history-item {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.history-item:last-child { border-bottom: none; }
+.history-info { display: flex; flex-direction: column; }
+.history-purpose { font-weight: bold; font-size: 0.85rem; }
+.history-date { font-size: 0.7rem; color: var(--text-light); }
+.history-amount { font-weight: bold; font-size: 0.9rem; }
+.history-amount.spent { color: var(--danger-color); }
+.history-amount.saved { color: var(--success-color); }
+
+.danger-zone { text-align: center; margin-top: 5px; }

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使いすぎストッパー v4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>使いすぎストッパー</h1>
+            <p class="subtitle">予算管理と節約目標で無駄遣いゼロへ</p>
+        </header>
+
+        <main>
+            <!-- 収入と生活費の入力 -->
+            <section class="card budget-section">
+                <div class="budget-input-row">
+                    <div class="input-group flex-1 no-margin">
+                        <label for="income">今月の収入</label>
+                        <input type="number" id="income" placeholder="200000" min="0">
+                    </div>
+                    <div class="input-group flex-1 no-margin">
+                        <label for="expenses">今月の生活費</label>
+                        <input type="number" id="expenses" placeholder="100000" min="0">
+                    </div>
+                </div>
+                <div class="available-box" id="available-box">
+                    <span class="available-label">自由に使えるお金:</span>
+                    <div class="available-value-group">
+                        <span id="available-money" class="available-amount">0</span>
+                        <span class="unit-text">円</span>
+                    </div>
+                </div>
+                <div id="low-balance-warning" class="warning-text-small hidden">
+                    使いすぎに注意！残金が少なくなっています
+                </div>
+            </section>
+
+            <!-- 節約目標 -->
+            <section class="card goal-section">
+                <div class="goal-input-row">
+                    <div class="input-group flex-1 no-margin">
+                        <label for="savings-goal">今月の節約目標</label>
+                        <input type="number" id="savings-goal" placeholder="10000" min="0">
+                    </div>
+                    <div class="goal-stats flex-1">
+                        <span class="goal-label">現在の節約額</span>
+                        <div class="goal-amount-group">
+                            <span id="current-saved-amount" class="goal-amount">0</span>
+                            <span class="unit-text">円</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                    </div>
+                    <span id="progress-percent" class="progress-text">0%</span>
+                </div>
+                <div id="goal-achieved-msg" class="success-message hidden">
+                    🎉 目標達成おめでとう！ 🎉
+                </div>
+            </section>
+
+            <!-- 支出予定の入力 -->
+            <section class="card spending-section">
+                <h2>支出の予定</h2>
+                <div class="spending-input-row">
+                    <div class="input-group flex-1 no-margin">
+                        <label for="spend-amount">金額</label>
+                        <input type="number" id="spend-amount" placeholder="10000" min="0">
+                    </div>
+                    <div class="input-group flex-2 no-margin">
+                        <label for="spend-purpose">目的</label>
+                        <input type="text" id="spend-purpose" placeholder="例: パチンコ">
+                    </div>
+                </div>
+                <button id="check-spend-btn" class="btn secondary-btn" style="margin-top: 10px;">支出を確認する</button>
+            </section>
+
+            <!-- 支出確認用モーダル/エリア -->
+            <section id="confirmation-area" class="card hidden confirmation-section">
+                <h3>支出後の確認</h3>
+                <p>支出後の残金: <span id="after-balance" class="balance-amount-small">0</span> 円</p>
+                
+                <div id="warning-message" class="warning-box hidden">
+                    <p class="warning-text">⚠️ 本当に今必要ですか？一度考えてみましょう ⚠️</p>
+                    <p class="countdown" id="countdown-timer">10</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="confirm-spend-btn" class="btn danger-btn">使う</button>
+                    <button id="cancel-spend-btn" class="btn success-btn">やめる</button>
+                </div>
+            </section>
+
+            <!-- 守れた金額表示 -->
+            <section id="saved-area" class="card hidden saved-section">
+                <h3>🎉 素晴らしい！ 🎉</h3>
+                <p>使わずに守れた金額: <span id="saved-amount">0</span> 円</p>
+            </section>
+
+            <!-- 履歴表示 -->
+            <section class="card history-section">
+                <details>
+                    <summary class="history-summary">支出履歴を見る</summary>
+                    <ul id="history-list" class="history-list">
+                        <!-- 履歴がここに追加されます -->
+                    </ul>
+                </details>
+            </section>
+
+            <section class="danger-zone">
+                <button id="reset-data-btn" class="btn text-btn">すべてのデータをリセット</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
